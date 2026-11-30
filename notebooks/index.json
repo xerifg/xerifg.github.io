@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-26T09:20:45.953Z",
+  "updatedAt": "2026-11-30T12:44:28.798Z",
   "folders": [
     {
       "id": "folder-writing",
@@ -1167,6 +1167,17 @@
       "tags": [],
       "updatedAt": "2026-11-26T09:20:45.953Z",
       "file": "notebooks/docs/henet-backbone.json"
+    },
+    {
+      "id": "note-a1373ed6-2b1d-4efe-b861-6a14d99be43d",
+      "title": "backbone演进路线",
+      "folderId": "folder-1785676511361",
+      "path": "Notebooks/模型",
+      "tags": [
+        "backbone"
+      ],
+      "updatedAt": "2026-11-30T12:44:28.798Z",
+      "file": "notebooks/docs/backbone演进路线.json"
     }
   ]
 }
