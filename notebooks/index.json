@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T12:10:46.030Z",
+  "updatedAt": "2026-12-01T12:27:38.820Z",
   "folders": [
     {
       "id": "folder-writing",
@@ -1198,7 +1198,7 @@
       "tags": [
         "正则化"
       ],
-      "updatedAt": "2026-12-01T12:10:46.030Z",
+      "updatedAt": "2026-12-01T12:27:38.820Z",
       "file": "notebooks/docs/模型训练正则化方法.json"
     }
   ]
