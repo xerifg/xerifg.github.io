@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T12:50:05.918Z",
+  "updatedAt": "2026-12-01T02:50:49.797Z",
   "folders": [
     {
       "id": "folder-writing",
@@ -1178,6 +1178,17 @@
       ],
       "updatedAt": "2026-11-30T12:44:28.798Z",
       "file": "notebooks/docs/backbone演进路线.json"
+    },
+    {
+      "id": "note-01b07861-e3a3-431c-b54a-8eb080611c87",
+      "title": "模型训练数据集",
+      "folderId": "folder-1785981247369",
+      "path": "AI",
+      "tags": [
+        "数据集"
+      ],
+      "updatedAt": "2026-12-01T02:50:49.797Z",
+      "file": "notebooks/docs/模型训练数据集.json"
     }
   ]
 }
