@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "note-ba71789e-d90f-49e5-940a-be39120ec723",
+  "title": "模型训练正则化方法",
+  "folderId": "folder-1785676511361",
+  "path": "Notebooks/模型",
+  "tags": [
+    "正则化"
+  ],
+  "properties": {
+    "type": "",
+    "status": "待整理",
+    "source": "",
+    "aliases": []
+  },
+  "dailyDate": "",
+  "createdAt": "2026-12-01T12:10:38.670Z",
+  "updatedAt": "2026-12-01T12:10:46.030Z",
+  "assets": [],
+  "html": "<p>参考：<a target=\"_blank\" rel=\"noreferrer\" href=\"https://chatgpt.com/share/6b0eb859-6980-83ec-9f8a-952d974658a2\">https://chatgpt.com/share/6b0eb859-6980-83ec-9f8a-952d974658a2</a></p><table style=\"width: 827px;\"><colgroup><col style=\"width: 224px;\"><col style=\"width: 603px;\"></colgroup><tbody><tr><th colspan=\"1\" rowspan=\"1\" colwidth=\"224\"><p>类型</p></th><th colspan=\"1\" rowspan=\"1\" colwidth=\"603\"><p>代表</p></th></tr><tr><td colspan=\"1\" rowspan=\"1\" colwidth=\"224\"><p><strong>参数约束类</strong></p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"603\"><p>L1正则化，L2正则化，Weight Decay</p></td></tr><tr><td colspan=\"1\" rowspan=\"1\" colwidth=\"224\"><p><strong>随机扰动类</strong></p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"603\"><p>Dropout、DropPath、Stochastic Depth</p></td></tr><tr><td colspan=\"1\" rowspan=\"1\" colwidth=\"224\"><p><strong>数据增强类</strong></p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"603\"><p>MixUp、CutMix、Mosaic、随机图像增强</p></td></tr><tr><td colspan=\"1\" rowspan=\"1\" colwidth=\"224\"><p><strong>归一化类</strong></p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"603\"><p>Batch Normalization、Layer Normalization</p></td></tr><tr><td colspan=\"1\" rowspan=\"1\" colwidth=\"224\"><p><strong>训练策略类</strong></p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"603\"><p>Early Stopping、Label Smoothing</p></td></tr><tr><td colspan=\"1\" rowspan=\"1\" colwidth=\"224\"><p><strong>知识约束类</strong></p></td><td colspan=\"1\" rowspan=\"1\" colwidth=\"603\"><p>Consistency Regularization、Knowledge Distillation</p></td></tr></tbody></table><p></p>"
+}
