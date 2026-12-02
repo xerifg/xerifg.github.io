@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T12:27:38.820Z",
+  "updatedAt": "2026-12-02T12:27:48.184Z",
   "folders": [
     {
       "id": "folder-writing",
@@ -1200,6 +1200,15 @@
       ],
       "updatedAt": "2026-12-01T12:27:38.820Z",
       "file": "notebooks/docs/模型训练正则化方法.json"
+    },
+    {
+      "id": "note-725f69b6-32a4-420f-8df5-e44e8767bdfd",
+      "title": "SE通道注意力",
+      "folderId": "folder-1785676511361",
+      "path": "Notebooks/模型",
+      "tags": [],
+      "updatedAt": "2026-12-02T12:27:48.184Z",
+      "file": "notebooks/docs/se通道注意力.json"
     }
   ]
 }
