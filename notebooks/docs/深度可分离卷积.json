@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "note-791f377e-0be3-4c79-8054-f00b6a86851e",
+  "title": "深度可分离卷积",
+  "folderId": "folder-1785676511361",
+  "path": "Notebooks/模型",
+  "tags": [],
+  "properties": {
+    "type": "",
+    "status": "待整理",
+    "source": "",
+    "aliases": []
+  },
+  "dailyDate": "",
+  "createdAt": "2026-12-02T12:59:30.174Z",
+  "updatedAt": "2026-12-02T12:59:56.617Z",
+  "assets": [
+    {
+      "id": "asset-1796216080391-wxezhc",
+      "name": "image.png",
+      "fileName": "image-20261202125440-v2g2f.png",
+      "kind": "image",
+      "type": "image/png",
+      "size": 31867,
+      "localUrl": "notebooks/assets/note-791f377e-0be3-4c79-8054-f00b6a86851e/image-20261202125440-v2g2f.png",
+      "localPath": "",
+      "remotePath": "notebooks/assets/note-791f377e-0be3-4c79-8054-f00b6a86851e/image-20261202125440-v2g2f.png",
+      "remoteUrl": "notebooks/assets/note-791f377e-0be3-4c79-8054-f00b6a86851e/image-20261202125440-v2g2f.png",
+      "cached": true,
+      "published": true
+    },
+    {
+      "id": "asset-1796216107081-zrhn9y",
+      "name": "image.png",
+      "fileName": "image-20261202125507-j6z1x.png",
+      "kind": "image",
+      "type": "image/png",
+      "size": 1527208,
+      "localUrl": "notebooks/assets/note-791f377e-0be3-4c79-8054-f00b6a86851e/image-20261202125507-j6z1x.png",
+      "localPath": "",
+      "remotePath": "notebooks/assets/note-791f377e-0be3-4c79-8054-f00b6a86851e/image-20261202125507-j6z1x.png",
+      "remoteUrl": "notebooks/assets/note-791f377e-0be3-4c79-8054-f00b6a86851e/image-20261202125507-j6z1x.png",
+      "cached": true,
+      "published": true
+    }
+  ],
+  "html": "<p>参考：<a target=\"_blank\" rel=\"noreferrer\" href=\"https://chatgpt.com/share/6b101472-bca4-83ec-96c4-7bbdb1952b82\">https://chatgpt.com/share/6b101472-bca4-83ec-96c4-7bbdb1952b82</a></p><p><strong>Depthwise Separable Convolution，简称 DSConv，中文叫深度可分离卷积。</strong> 它是一种轻量化卷积设计，核心思想是：<strong>把传统卷积一次性完成的空间特征提取和通道特征融合，拆分成两个独立的卷积操作。</strong></p><p>它最重要的价值是：在尽可能保留卷积特征提取能力的情况下，大幅减少模型的参数量和计算量（FLOPs）。</p><p>在 MobileNet、Xception 等轻量化网络中，这是一种非常重要的基础模块。下面从提出背景、计算原理、数学公式、实际例子和应用场景几个方面讲解。</p><h1><strong>为什么需要深度可分离卷积？</strong></h1><p>先看传统卷积有什么问题。</p><p>假设输入特征图：</p><div data-tex=\"X\\in \\mathbb{R}^{H\\times W\\times C_{in}}\" data-type=\"math-block\" class=\"math-node math-block\"></div><p>使用一个普通的 3×3 卷积，输出通道数为 64。</p><p>普通卷积的特点是：</p><p><strong>每一个输出通道，都需要同时考虑所有输入通道。</strong></p><p>例如：</p><ul><li><p>输入通道数：32</p></li><li><p>输出通道数：64</p></li><li><p>卷积核：3×3</p></li></ul><p>那么，每个输出通道都需要一个大小为：</p><div data-tex=\"3\\times3\\times32\" data-type=\"math-block\" class=\"math-node math-block\"></div><p>的卷积核。</p><p>64 个输出通道就需要：</p><div data-tex=\"3\\times3\\times32\\times64=18432\" data-type=\"math-block\" class=\"math-node math-block\"></div><p></p><p>个权重参数。</p><p>这里其实包含了两种不同的计算：</p><ol><li><p>空间特征提取：在每个通道的空间维度上提取边缘、纹理、局部形状等信息。</p></li><li><p>通道特征融合：将不同输入通道的信息组合起来，形成新的输出通道。</p></li></ol><p>传统卷积把这两种操作放在一起完成。</p><p>深度可分离卷积的想法是：</p><p><strong>既然空间特征提取和通道特征融合可以拆开，那就分别进行计算。</strong></p><h1><strong>深度可分离卷积的两个步骤</strong></h1><img src=\"notebooks/assets/note-791f377e-0be3-4c79-8054-f00b6a86851e/image-20261202125440-v2g2f.png\" alt=\"image.png\" title=\"image.png\"><h3><strong>第一步：Depthwise Convolution（逐通道卷积）</strong></h3><p>假设输入有 32 个通道，那么这一层就有 32 个独立的 3×3 卷积核。</p><p>注意：</p><ul><li><p>第 1 个卷积核只处理第 1 个输入通道。</p></li><li><p>第 2 个卷积核只处理第 2 个输入通道。</p></li><li><p>...</p></li><li><p>第 32 个卷积核只处理第 32 个输入通道。</p></li></ul><p>每个通道独立进行空间特征提取，通道之间不发生信息融合。</p><img src=\"notebooks/assets/note-791f377e-0be3-4c79-8054-f00b6a86851e/image-20261202125507-j6z1x.png\" alt=\"image.png\" title=\"image.png\"><h3><strong>第二步：Pointwise Convolution（逐点卷积）</strong></h3><p>第一步完成后，我们仍然得到 32 个通道。</p><p>但此时不同通道之间没有发生信息融合。</p><p>因此需要第二步：使用 1×1 卷积进行通道融合。</p><p>例如：</p><p>输入：</p><div data-tex=\"112\\times112\\times32\" data-type=\"math-block\" class=\"math-node math-block\"></div><p>使用 1×1 卷积，输出通道数设置为 64：</p><div data-tex=\"112\\times112\\times32 \\rightarrow 112\\times112\\times64\" data-type=\"math-block\" class=\"math-node math-block\"></div><p>这里的 1×1 卷积会在每个空间位置上，将 32 个输入通道进行加权组合，得到 64 个输出通道。</p><p>所以可以这样理解：</p><ul><li><p>Depthwise：负责提取每个通道内部的空间特征。</p></li><li><p>Pointwise：负责不同通道之间的信息融合。</p></li></ul><p>这就是深度可分离卷积的核心。</p><h1><strong>参数量和计算量究竟减少了多少？</strong></h1><ul><li><p><strong>设定参数</strong>：输入通道数为 <span><span data-tex=\"C_{in}\" data-type=\"math-inline\" class=\"math-node math-inline\"></span></span>，输出通道数为 <span><span data-tex=\"C_{out}\" data-type=\"math-inline\" class=\"math-node math-inline\"></span></span>，卷积核大小为 <span><span data-tex=\"K \\times K\" data-type=\"math-inline\" class=\"math-node math-inline\"></span></span>，特征图尺寸为 <span><span data-tex=\"H \\times W\" data-type=\"math-inline\" class=\"math-node math-inline\"></span></span>。</p></li><li><p><strong>普通卷积参数量</strong>：</p><div data-tex=\"\\text{Params}_{\\text{normal}} = K^2 C_{in} C_{out}\" data-type=\"math-block\" class=\"math-node math-block\"></div></li><li><p><strong>深度可分离卷积参数量</strong>：</p><ul><li><p><strong>Depthwise（逐通道卷积）</strong>：<span><span data-tex=\"\\text{Params}_{\\text{DW}} = K^2 C_{in}\" data-type=\"math-inline\" class=\"math-node math-inline\"></span></span></p></li><li><p><strong>Pointwise（逐点卷积，即 </strong><span><strong><span data-tex=\"1\\times 1\" data-type=\"math-inline\" class=\"math-node math-inline\"></span></strong></span><strong> 卷积）</strong>：<span><span data-tex=\"\\text{Params}_{\\text{PW}} = C_{in} C_{out}\" data-type=\"math-inline\" class=\"math-node math-inline\"></span></span></p></li><li><p><strong>合计</strong>：</p><div data-tex=\"\\text{Params}_{\\text{DS}} = K^2 C_{in} + C_{in} C_{out}\" data-type=\"math-block\" class=\"math-node math-block\"></div></li></ul></li><li><p><strong>参数量比例</strong>：</p><div data-tex=\"\\frac{\\text{Params}_{\\text{DS}}}{\\text{Params}_{\\text{normal}}} = \\frac{1}{C_{out}} + \\frac{1}{K^2}\" data-type=\"math-block\" class=\"math-node math-block\"></div></li></ul><p>核心结论是：当输出通道数 <span><span data-tex=\"C_{out}\" data-type=\"math-inline\" class=\"math-node math-inline\"></span></span> 和卷积核尺寸 <span><span data-tex=\"K\" data-type=\"math-inline\" class=\"math-node math-inline\"></span></span> 较大时，深度可分离卷积能把参数量（以及输出尺寸相同时的计算量）压缩到普通卷积的很小一部分。</p>"
+}
