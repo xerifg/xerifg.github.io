@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T12:27:48.184Z",
+  "updatedAt": "2026-12-02T12:59:56.617Z",
   "folders": [
     {
       "id": "folder-writing",
@@ -1209,6 +1209,15 @@
       "tags": [],
       "updatedAt": "2026-12-02T12:27:48.184Z",
       "file": "notebooks/docs/se通道注意力.json"
+    },
+    {
+      "id": "note-791f377e-0be3-4c79-8054-f00b6a86851e",
+      "title": "深度可分离卷积",
+      "folderId": "folder-1785676511361",
+      "path": "Notebooks/模型",
+      "tags": [],
+      "updatedAt": "2026-12-02T12:59:56.617Z",
+      "file": "notebooks/docs/深度可分离卷积.json"
     }
   ]
 }
