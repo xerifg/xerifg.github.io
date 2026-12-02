@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "note-725f69b6-32a4-420f-8df5-e44e8767bdfd",
+  "title": "SE通道注意力",
+  "folderId": "folder-1785676511361",
+  "path": "Notebooks/模型",
+  "tags": [],
+  "properties": {
+    "type": "论文",
+    "status": "已整理",
+    "source": "https://arxiv.org/pdf/1709.01507",
+    "aliases": []
+  },
+  "dailyDate": "",
+  "createdAt": "2026-12-02T12:27:13.770Z",
+  "updatedAt": "2026-12-02T12:27:48.184Z",
+  "assets": [
+    {
+      "id": "asset-1796214129984-u3s8fa",
+      "name": "image.png",
+      "fileName": "image-20261202122209-1c6z7.png",
+      "kind": "image",
+      "type": "image/png",
+      "size": 55064,
+      "localUrl": "notebooks/assets/note-725f69b6-32a4-420f-8df5-e44e8767bdfd/image-20261202122209-1c6z7.png",
+      "localPath": "",
+      "remotePath": "notebooks/assets/note-725f69b6-32a4-420f-8df5-e44e8767bdfd/image-20261202122209-1c6z7.png",
+      "remoteUrl": "notebooks/assets/note-725f69b6-32a4-420f-8df5-e44e8767bdfd/image-20261202122209-1c6z7.png",
+      "cached": true,
+      "published": true
+    },
+    {
+      "id": "asset-1796214208490-vs768o",
+      "name": "image.png",
+      "fileName": "image-20261202122328-m8yse.png",
+      "kind": "image",
+      "type": "image/png",
+      "size": 34531,
+      "localUrl": "notebooks/assets/note-725f69b6-32a4-420f-8df5-e44e8767bdfd/image-20261202122328-m8yse.png",
+      "localPath": "",
+      "remotePath": "notebooks/assets/note-725f69b6-32a4-420f-8df5-e44e8767bdfd/image-20261202122328-m8yse.png",
+      "remoteUrl": "notebooks/assets/note-725f69b6-32a4-420f-8df5-e44e8767bdfd/image-20261202122328-m8yse.png",
+      "cached": true,
+      "published": true
+    },
+    {
+      "id": "asset-1796214330203-9s4lhc",
+      "name": "image.png",
+      "fileName": "image-20261202122530-baww6.png",
+      "kind": "image",
+      "type": "image/png",
+      "size": 17597,
+      "localUrl": "notebooks/assets/note-725f69b6-32a4-420f-8df5-e44e8767bdfd/image-20261202122530-baww6.png",
+      "localPath": "",
+      "remotePath": "notebooks/assets/note-725f69b6-32a4-420f-8df5-e44e8767bdfd/image-20261202122530-baww6.png",
+      "remoteUrl": "notebooks/assets/note-725f69b6-32a4-420f-8df5-e44e8767bdfd/image-20261202122530-baww6.png",
+      "cached": true,
+      "published": true
+    }
+  ],
+  "html": "<p><strong>SE（Squeeze-and-Excitation）是一种通道注意力机制（Channel Attention）。</strong> 它的核心思想是：让神经网络自动学习不同通道特征的重要程度，然后对各个通道进行自适应加权。</p><p>它由 Jie Hu 等人在 2018 年提出，论文名称是：<em>Squeeze-and-Excitation Networks</em></p><img src=\"notebooks/assets/note-725f69b6-32a4-420f-8df5-e44e8767bdfd/image-20261202122209-1c6z7.png\" alt=\"image.png\" title=\"image.png\"><h2><strong>1. SE 模块的整体结构</strong></h2><p>SE 模块主要分为三个步骤：</p><ol><li><p>Squeeze：压缩空间维度，提取每个通道的全局信息。</p></li><li><p>Excitation：通过全连接网络学习每个通道的权重。</p></li><li><p>Scale：将权重乘回原始特征图，实现通道加权。</p></li></ol><h2><strong>第一步：Squeeze（压缩）</strong></h2><p>这一阶段的目的是：把每个通道的二维特征图压缩成一个数值。</p><p>具体使用的是 <strong>Global Average Pooling（全局平均池化，GAP）</strong>。</p><p>例如，原始特征图有 256 个通道，每个通道的大小是 56×56。</p><p>对每个通道分别进行全局平均池化：</p><img src=\"notebooks/assets/note-725f69b6-32a4-420f-8df5-e44e8767bdfd/image-20261202122328-m8yse.png\" alt=\"image.png\" title=\"image.png\"><h2><strong>第二步：Excitation（激励）</strong></h2><p>这是 SE 模块最核心的部分。</p><p>第一步得到一个 256 维的向量：</p><div data-tex=\"Z\\in\\mathbb{R}^{256}\" data-type=\"math-block\" class=\"math-node math-block\"></div><p>现在需要根据这 256 个数值，学习每个通道应该获得多大的权重。</p><p>SE 使用一个两层全连接网络（FC）完成这个过程。</p><p>假设使用缩减比例（Reduction Ratio）：</p><div data-tex=\"r=16\" data-type=\"math-block\" class=\"math-node math-block\"></div><img src=\"notebooks/assets/note-725f69b6-32a4-420f-8df5-e44e8767bdfd/image-20261202122530-baww6.png\" alt=\"image.png\" title=\"image.png\"><h2><strong>第三步：Scale（特征加权）</strong></h2><p>前两步已经得到每个通道的权重。</p><p>最后一步就是把这些权重乘回原始特征图。</p><p>原始特征：</p><div data-tex=\"X\\in\\mathbb{R}^{56\\times56\\times256}\" data-type=\"math-block\" class=\"math-node math-block\"></div><p>权重：</p><div data-tex=\"S\\in\\mathbb{R}^{1\\times1\\times256}\" data-type=\"math-block\" class=\"math-node math-block\"></div><p>逐通道相乘：</p><div data-tex=\"boxed{Y_c=s_c\\cdot X_c}\" data-type=\"math-block\" class=\"math-node math-block\"></div><p></p><p>也就是：</p><ul><li><p>第一个通道的所有像素都乘以 (s_1)。</p></li><li><p>第二个通道的所有像素都乘以 (s_2)。</p></li><li><p>...</p></li><li><p>第 256 个通道的所有像素都乘以 (s_{256})。</p></li></ul>"
+}
