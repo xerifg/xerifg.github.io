@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T12:59:56.617Z",
+  "updatedAt": "2026-12-06T09:56:05.998Z",
   "folders": [
     {
       "id": "folder-writing",
@@ -1218,6 +1218,15 @@
       "tags": [],
       "updatedAt": "2026-12-02T12:59:56.617Z",
       "file": "notebooks/docs/深度可分离卷积.json"
+    },
+    {
+      "id": "note-b99628ed-eeb7-4b88-828d-b416534d1264",
+      "title": "SwiGLU",
+      "folderId": "folder-1785676511361",
+      "path": "Notebooks/模型",
+      "tags": [],
+      "updatedAt": "2026-12-06T09:56:05.998Z",
+      "file": "notebooks/docs/swiglu.json"
     }
   ]
 }
