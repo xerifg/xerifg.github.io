@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-06T09:56:05.998Z",
+  "updatedAt": "2026-12-07T12:34:42.145Z",
   "folders": [
     {
       "id": "folder-writing",
@@ -1227,6 +1227,15 @@
       "tags": [],
       "updatedAt": "2026-12-06T09:56:05.998Z",
       "file": "notebooks/docs/swiglu.json"
+    },
+    {
+      "id": "note-6a0e3b4b-4138-4a17-941c-c17158cb45cf",
+      "title": "损失函数",
+      "folderId": "folder-1785676511361",
+      "path": "Notebooks/模型",
+      "tags": [],
+      "updatedAt": "2026-12-07T12:34:42.145Z",
+      "file": "notebooks/docs/损失函数.json"
     }
   ]
 }
